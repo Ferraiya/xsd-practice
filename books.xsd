@@ -1,0 +1,26 @@
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+	<xs:element name="books">
+		<xs:complexType>
+			<xs:sequence>
+				  <xs:element name="book" maxOccurs="unbounded" minOccurs="0">
+               <xs:complexType>
+							    <xs:sequence>
+                    <xs:element name="title" type="xs:string"/>
+                    <xs:element name="author" type="xs:string"/>
+                    <xs:element name="year" type="xs:integer"/>
+                    <xs:element name="price" type="xs:decimal"/>
+                       <xs:complexType>
+                        <xs:simpleContent>
+                        <xs:extension base="xs:decimal">
+                          <xs:attribute name="currency" type="xs:string" use="optional"/>
+                        </xs:extension>
+                    </xs:sequence>
+                      <xs:attribute name="id" type="xs:decimal" use="required"/>
+                    	<xs:attribute name="currency" type="xs:string" use="optional"/>
+                   <xs:element name="genre" type="xs:string"/>
+				   </xs:complexType> 
+           </xs:element>
+        </xs:sequence>
+			</xs:complexType>
+ </xs:element>
+</xs:schema>
